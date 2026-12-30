@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Stormfall</title>
 <script>/* Some browsers refuse storage to a game shown inside another site: play on, without saving. */ try { localStorage.getItem("x"); } catch { const m = new Map(); Object.defineProperty(window, "localStorage", { value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); } } }); }</script>
-  <script type="module" crossorigin src="./assets/index-CFWaD-ul.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DgApe-Hr.css">
+  <script type="module" crossorigin src="./assets/index-CtQdbYFg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Kk8liZR4.css">
 </head>
 <body><script>if (location.protocol === 'file:') document.write('<p style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 1em">This copy of Stormfall is for uploading to a website, so it cannot run from your computer. To play here, unzip <b>stormfall-play.zip</b> and open <b>Play Stormfall.html</b>.</p><plaintext hidden>')</script>
 <canvas id="c"></canvas>
@@ -14,7 +14,7 @@
   <div id="score"><span><b id="left">16</b> left</span><span><b id="kills">0</b> taken out</span></div>
   <div id="arena"><small id="arenaTo"></small><div id="arenaList"></div></div><div id="feed"></div>
   <div id="corner"><canvas id="map" width="380" height="380"></canvas><div id="clock"></div></div>
-  <div id="cross"><b></b><b></b><b></b><b></b></div><div id="sight"><i></i><span>50</span><span>100</span><span>150</span></div><div id="hit"></div><div id="struck"><b id="hitWord"></b><i><u id="hitBar"></u></i><span id="hitName"></span></div><div id="dmg"></div><div id="hurt"></div>
+  <div id="cross"><b></b><b></b><b></b><b></b></div><div id="sight"><i></i><span>50</span><span>100</span><span>150</span></div><div id="landed"><i></i><span></span></div><div id="hit"></div><div id="struck"><b id="hitWord"></b><i><u id="hitBar"></u></i><span id="hitName"></span></div><div id="dmg"></div><div id="hurt"></div>
   <div id="goal"></div><div id="mark"><i></i><span id="markD"></span></div>
   <div id="talk" role="status"><b id="who"></b><p id="line"></p><div id="opts"></div><small id="more"></small></div>
   <div id="card"><h2 id="cardA"></h2><p id="cardB"></p></div>
@@ -70,6 +70,7 @@
       <label>Graphics <select id="gfx"></select></label><small id="gfxNote" role="status"></small>
       <label>Motion blur <input id="blur" type="checkbox"></label>
       <label>Dome frame <input id="frame" type="checkbox"></label>
+      <label>Arrow paths <input id="paths" type="checkbox"></label>
       <label>Distance marks when aiming <input id="marks" type="checkbox"></label>
       <label>Start with a map <input id="chart" type="checkbox"></label>
     </section>
