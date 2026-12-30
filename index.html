@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Stormfall</title>
 <script>/* Some browsers refuse storage to a game shown inside another site: play on, without saving. */ try { localStorage.getItem("x"); } catch { const m = new Map(); Object.defineProperty(window, "localStorage", { value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); } } }); }</script>
-  <script type="module" crossorigin src="./assets/index-C4OM3Flu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DNQ3yzhj.css">
+  <script type="module" crossorigin src="./assets/index-BG58Era8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DTkKqhmI.css">
 </head>
 <body><script>if (location.protocol === 'file:') document.write('<p style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 1em">This copy of Stormfall is for uploading to a website, so it cannot run from your computer. To play here, unzip <b>stormfall-play.zip</b> and open <b>Play Stormfall.html</b>.</p><plaintext hidden>')</script>
 <canvas id="c"></canvas>
@@ -18,7 +18,7 @@
   <div id="goal"></div><div id="mark"><i></i><span id="markD"></span></div>
   <div id="talk" role="status"><b id="who"></b><p id="line"></p><div id="opts"></div><small id="more"></small></div>
   <div id="card"><h2 id="cardA"></h2><p id="cardB"></p></div>
-  <div id="prompt"></div><div id="toast"></div>
+  <div id="tags"></div><div id="prompt"></div><div id="toast"></div>
   <div id="vitals">
     <label>Health<i><u id="hp"></u></i></label><label>Stamina<i><u id="st"></u></i></label><label>Food<i><u id="fd"></u></i></label><label>Water<i><u id="wt"></u></i></label>
   </div>
@@ -27,12 +27,30 @@
   <div id="craft" hidden></div>
   <div id="knot" hidden></div>
 </div>
+<button id="tap" hidden>Click to play</button>
 <div id="menu">
   <main>
     <h1 id="title">Stormfall</h1>
     <p id="sub">Growing the island…</p>
     <label id="naming">Your name <input id="name" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Rowan"></label>
-    <div id="starts"><button id="play" disabled>Loading</button><button id="looks" class="plain" hidden>Your character</button><button id="quick" class="plain" hidden>Just the match</button><button id="skip" class="plain" hidden>Skip to the island</button><button id="again" class="plain" hidden>Start the story over</button></div>
+    <div id="starts"><button id="play" disabled>Loading</button><button id="looks" class="plain" hidden>Your character</button><button id="quick" class="plain" hidden>Just the match</button><button id="friends" class="plain" hidden>Play with friends</button><button id="skip" class="plain" hidden>Skip to the island</button><button id="again" class="plain" hidden>Start the story over</button><button id="leave" class="plain" hidden>Leave the match</button></div>
+    <section id="room" hidden>
+      <div id="meet" hidden>
+        <label>Your name <input id="myName" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Player"></label>
+        <button id="hostIt">Host a match</button>
+        <label id="codeRow">Friend’s code <input id="codeIn" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        <button id="joinIt" class="plain">Join</button><button id="meetBack" class="plain">Back</button>
+        <p id="meetNote" role="status"></p>
+        <small>Friends connect straight to each other’s browsers, which can then see each other’s internet address. Only share a room with people you know.</small>
+      </div>
+      <div id="inside" hidden>
+        <div id="codeBox"><span>Room code <b id="code"></b></span><button id="copy" class="small">Copy link</button></div>
+        <ul id="people"></ul>
+        <label>Play <select id="mode"><option value="1">Together against the island</option><option value="0">Everyone for themselves</option></select></label><small id="modeNote"></small>
+        <p id="roomNote" role="status"></p>
+        <button id="go">Start the match</button><button id="out" class="plain">Leave the room</button>
+      </div>
+    </section>
     <label id="isleRow">Island <select id="isle"></select></label><small id="isleNote" role="status"></small>
     <details id="rivals">
       <summary>Rivals</summary>
@@ -62,7 +80,7 @@
     <div id="credits">
       <p>Character body: Ready Player Me avatar, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, reshaped and redressed for this game.</p>
       <p>Movement: Mixamo (Adobe). Landscape, trees and materials: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, CC0.</p>
-      <p>Voices are computer-made with Kokoro-82M (Apache 2.0) and ONNX Runtime (MIT). Built with three.js (MIT).</p>
+      <p>Voices are computer-made with Kokoro-82M (Apache 2.0) and ONNX Runtime (MIT). Built with three.js (MIT). Friends are connected with PeerJS (MIT).</p>
     </div>
   </main>
 </div>
