@@ -4,10 +4,63 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Stormfall</title>
 <script>/* Some browsers refuse storage to a game shown inside another site: play on, without saving. */ try { localStorage.getItem("x"); } catch { const m = new Map(); Object.defineProperty(window, "localStorage", { value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); } } }); }</script>
-  <script type="module" crossorigin src="./assets/index-C-wi4sAX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-uEMkVuZS.css">
+  <script type="module" crossorigin src="./assets/index-BnuXvJt_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CHD_0sXI.css">
 </head>
 <body><script>if (location.protocol === 'file:') document.write('<p style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 1em">This copy of Stormfall is for uploading to a website, so it cannot run from your computer. To play here, unzip <b>stormfall-play.zip</b> and open <b>Play Stormfall.html</b>.</p><plaintext hidden>')</script>
+<style>#veil{z-index:60;color:#efe9dc;text-align:center;-webkit-user-select:none;user-select:none;font:400 clamp(19px,2.1vw,32px)/1.3 Avenir Next,Segoe UI,system-ui,sans-serif;position:fixed;inset:0;overflow:hidden}#veil i{background:#000;height:50.2%;position:absolute;left:0;right:0}#veil i:first-of-type{top:0}#veil i:last-of-type{bottom:0}#veil canvas{width:100%;height:100%;position:absolute;inset:0}#veil p{opacity:0;margin:0;padding:0 6vw;position:absolute;top:73%;left:0;right:0}#veilAsk{font-size:16px;transition:opacity .6s}#veilAsk.on{opacity:.75!important}#veil.ask{cursor:pointer}#veilName.on{animation:5.4s ease-in-out both veilName}@keyframes veilName{0%{opacity:0;letter-spacing:.02em}28%{opacity:1}76%{opacity:1}to{opacity:0;letter-spacing:.075em}}#veil.open{pointer-events:none}#veil.open i{transition:transform 1.25s cubic-bezier(.76,0,.16,1)}#veil.open i:first-of-type{transform:translateY(-101%)}#veil.open i:last-of-type{transform:translateY(101%)}#veil.open canvas{opacity:0;transition:opacity .5s 50ms}@media (prefers-reduced-motion:reduce){#veil.open{opacity:0;transition:opacity .8s}#veil.open i{transform:none!important}#veilName.on{animation-name:veilStill}@keyframes veilStill{0%,to{opacity:0}25%,78%{opacity:1}}}body.playing #veil{display:none}</style>
+<div id="veil"><i></i><i></i><canvas aria-hidden="true"></canvas><p id="veilName">A James Tractenberg Production</p><p id="veilAsk" role="status"></p></div>
+<script>
+/* The black opening: a bow that keeps drawing and shooting while the island loads. It is here, ahead of everything else, so it shows at once, and it draws on its own thread so loading cannot make it stutter. */
+(() => {
+  const veil = document.getElementById('veil'), cv = veil.querySelector('canvas'), name = document.getElementById('veilName'), ask = document.getElementById('veilAsk');
+  const paint = function (S) {
+    let c, g, W, H, D, last = null, t0 = 0, cut = 0, stop = false; const L = 2.5, ss = (x, a, b) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, next = S.requestAnimationFrame ? (f) => S.requestAnimationFrame(f) : (f) => setTimeout(() => f(S.performance.now()), 16);
+    const draw = (now) => {
+      if (stop) return; next(draw); now /= 1000; if (!t0) t0 = now; let t = (now - t0) % L; if (last !== null && t < last && cut === 1) { cut = 2; } last = t;
+      const u = Math.min(H * 0.17, W * 0.2), x0 = W * 0.5 - u * 0.1, y0 = H * 0.5, OFF = 1.32, a = t - OFF, held = t < OFF, pull = held ? ss(t, 0.28, 1.12) : 0, ring = held ? 0 : Math.sin(a * 62) * Math.exp(-a * 8) * 0.1, shake = held && t > 1.1 ? Math.sin(t * 75) * 0.0035 : 0, bend = pull + ring * 0.5;
+      g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = g.lineJoin = 'round'; const pt = (x, y) => [x0 + x * u, y0 + y * u], line = (w, col, ps) => { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); ps.forEach((p, i) => (i ? g.lineTo(...pt(...p)) : g.moveTo(...pt(...p)))); g.stroke(); };
+      const k = Math.max(1, u / 110), tip = [-0.16 - 0.2 * bend, 1 - 0.1 * bend], nock = held ? tip[0] - 0.02 - 0.66 * pull + shake : tip[0] + ring;
+      // Limbs, thick at the grip and fine at the tips
+      for (const s of [-1, 1]) { const P = [[0.3, 0], [0.34 - 0.02 * bend, 0.45], [-0.04 - 0.17 * bend, 0.8 - 0.05 * bend], [tip[0], tip[1]]], q = (v) => { const w = 1 - v; return [0, 1].map((i) => w * w * w * P[0][i] + 3 * w * w * v * P[1][i] + 3 * w * v * v * P[2][i] + v * v * v * P[3][i]); }; let was = q(0); for (let i = 1; i <= 26; i++) { const p = q(i / 26); line((6.4 - 4.2 * (i / 26)) * k, '#efe9dc', [[was[0], s * was[1]], [p[0], s * p[1]]]); was = p; } }
+      line(9 * k, '#c9793f', [[0.3, -0.13], [0.3, 0.13]]); line(1.3 * k, 'rgba(239,233,220,.85)', [[tip[0], -tip[1]], [nock, 0], [tip[0], tip[1]]]);
+      const arrow = (x, al, blur) => { if (al <= 0) return; g.globalAlpha = al; const n = 1.3; line(2.6 * k, '#efe9dc', [[x, 0], [x + n, 0]]); g.fillStyle = '#efe9dc'; g.beginPath(); g.moveTo(...pt(x + n + 0.13, 0)); g.lineTo(...pt(x + n - 0.02, -0.045)); g.lineTo(...pt(x + n + 0.02, 0)); g.lineTo(...pt(x + n - 0.02, 0.045)); g.fill(); g.fillStyle = '#c9793f'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(...pt(x + 0.03, 0)); g.lineTo(...pt(x - 0.03, s * 0.07)); g.lineTo(...pt(x + 0.17, s * 0.07)); g.lineTo(...pt(x + 0.26, 0)); g.fill(); } if (blur) { const A = pt(x - blur, 0), B = pt(x, 0), G = g.createLinearGradient(A[0], 0, B[0], 0); G.addColorStop(0, 'rgba(239,233,220,0)'); G.addColorStop(1, 'rgba(255,190,130,.9)'); g.strokeStyle = G; g.lineWidth = 2 * k; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.stroke(); } g.globalAlpha = 1; };
+      if (held) arrow(nock - 0.16 * (1 - ss(t, 0, 0.26)), ss(t, 0, 0.22), 0); else { const f = a * (cut === 2 || cut === 1 ? 15 : 13); arrow(tip[0] + f, f * u > W ? 0 : 1, Math.min(f, 3.4)); }
+      // The last arrow leaves a line right across the dark, and the dark parts along it.
+      if (cut && !held && a > 0) { const e = Math.min(1, a / 0.3), y = pt(0, 0)[1]; g.strokeStyle = '#ffd2a4'; g.lineWidth = 2.2; g.globalAlpha = e; g.beginPath(); g.moveTo(x0 - (x0 + 5) * e, y); g.lineTo(x0 + (W - x0 + 5) * e, y); g.stroke(); g.globalAlpha = 1; if (cut !== 3 && e >= 1) { cut = 3; S.postMessage && S.told(); } }
+      if (cut === 3 && a > 1) stop = true;
+    };
+    return { set(m) { if (m.canvas) { c = m.canvas; g = c.getContext('2d'); } if (m.w) { W = m.w; H = m.h; D = m.d; c.width = W * D; c.height = H * D; } if (m.canvas) next(draw); if (m.cut) cut = 1; if (m.stop) stop = true; } };
+  };
+  let send, onCut = () => {}; const size = () => ({ w: innerWidth, h: innerHeight, d: Math.min(2, devicePixelRatio || 1) });
+  try { const off = cv.transferControlToOffscreen(), w = new Worker(URL.createObjectURL(new Blob([`self.told = () => self.postMessage(1); const P = (${paint})(self); self.onmessage = (e) => P.set(e.data);`], { type: 'text/javascript' }))); w.onmessage = () => onCut(); send = (m, x) => { w.postMessage(m, x); if (m.stop) setTimeout(() => w.terminate(), 50); }; send({ canvas: off, ...size() }, [off]); }
+  catch { let el = cv; if (!el.isConnected || !(() => { try { return el.getContext('2d'); } catch { return null; } })()) { el = document.createElement('canvas'); cv.replaceWith(el); } const P = paint(Object.assign(Object.create(null), { performance, requestAnimationFrame: (f) => requestAnimationFrame(f), postMessage: 1, told: () => onCut() })); send = (m) => P.set(m); send({ canvas: el, ...size() }); }
+  const fit = () => send(size()); addEventListener('resize', fit);
+
+  // The music: a low drone, a slow chord that never settles, breath, and far bells. All of it is laid out ahead, so loading cannot break it up.
+  let ac = null, out = null, playing = false; const vol = () => { try { const v = JSON.parse(localStorage.getItem('stormfall') || '{}').vol; return typeof v === 'number' ? v : 0.7; } catch { return 0.7; } };
+  const music = () => {
+    if (!ac || playing) return; playing = true; const n = ac.currentTime + 0.05, R = ac.sampleRate; out = ac.createGain(); out.gain.setValueAtTime(vol() * 0.8, n); const lim = ac.createDynamicsCompressor(); out.connect(lim).connect(ac.destination);
+    const ir = ac.createBuffer(2, R * 5, R); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let y = 0; for (let i = 0; i < d.length; i++) { const k = i / d.length; y += (Math.random() * 2 - 1 - y) * (0.5 - 0.42 * k); d[i] = y * (1 - k) ** 2.6; } } const wet = ac.createConvolver(); wet.buffer = ir; const wg = ac.createGain(); wg.gain.value = 2.1; wet.connect(wg).connect(out);
+    const osc = (type, f, cents, dest) => { const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = cents; o.connect(dest); o.start(n); return o; }, wob = (param, rate, depth) => { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.value = rate; a.gain.value = depth; o.connect(a).connect(param); o.start(n); }, gain = (dest, v = 0) => { const a = ac.createGain(); a.gain.value = v; a.connect(dest); return a; };
+    { const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 170; lp.Q.value = 3; wob(lp.frequency, 0.07, 70); const a = gain(out); a.gain.setValueAtTime(0, n); a.gain.linearRampToValueAtTime(0.2, n + 3); lp.connect(a); lp.connect(gain(wet, 0.12)); osc('sawtooth', 55, -7, lp); osc('sawtooth', 55, 8, lp); osc('sine', 36.7, 0, lp); }
+    // A, B flat, E, G sharp: the half steps rub against each other as each voice swells on its own slow clock.
+    [[220, 2.2, 0.061, 0.03], [233.08, 4.6, 0.043, 0.022], [329.63, 3.2, 0.052, 0.022], [415.3, 7.4, 0.037, 0.013], [110, 1, 0.05, 0.04]].forEach(([f, at, rate, v], i) => { const bp = ac.createBiquadFilter(); bp.type = 'lowpass'; bp.frequency.value = f * 2.6; const a = gain(wet); a.gain.setValueAtTime(0, n); a.gain.setValueAtTime(0, n + at); a.gain.linearRampToValueAtTime(v, n + at + 3.4); wob(a.gain, rate, v * 0.55); bp.connect(a); a.connect(gain(out, 0.35)); for (const c of [-9, 5, 12]) wob(osc('sawtooth', f, c + i, bp).detune, 4.1 + i * 0.37, 7); });
+    { const b = ac.createBuffer(1, R * 4, R), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ac.createBufferSource(); s.buffer = b; s.loop = true; const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 5; wob(bp.frequency, 0.11, 240); const a = gain(wet); a.gain.setValueAtTime(0, n); a.gain.linearRampToValueAtTime(0.05, n + 5); s.connect(bp).connect(a); s.start(n); }
+    const bell = (f, at, v) => { for (const [r, k, len] of [[1, 1, 5], [2.76, 0.4, 3], [5.4, 0.16, 1.6]]) { const a = gain(wet), o = ac.createOscillator(); o.frequency.value = f * r; a.gain.setValueAtTime(0, n + at); a.gain.linearRampToValueAtTime(v * k, n + at + 0.012); a.gain.exponentialRampToValueAtTime(1e-4, n + at + len); o.connect(a); o.start(n + at); o.stop(n + at + len + 0.1); } };
+    const tune = [659.26, 622.25, 493.88, 523.25, 659.26, 698.46, 415.3, 440]; for (let i = 0; i < 40; i++) bell(tune[i % 8], 0.7 + i * 2.35 + (i % 3) * 0.3, i ? 0.05 : 0.075);
+  };
+  /** The cut: a deep hit, and the music lets go. */
+  const hit = () => { if (!ac || !playing || ac.state !== 'running') return; const n = ac.currentTime; const o = ac.createOscillator(), a = ac.createGain(); o.frequency.setValueAtTime(92, n); o.frequency.exponentialRampToValueAtTime(29, n + 0.9); a.gain.setValueAtTime(0.9, n); a.gain.exponentialRampToValueAtTime(1e-3, n + 2.2); o.connect(a).connect(out); o.start(n); o.stop(n + 2.3); out.gain.setValueAtTime(out.gain.value, n + 1); out.gain.linearRampToValueAtTime(0, n + 6); setTimeout(() => { void ac.close(); }, 6500); };
+
+  let seen = false; try { seen = !!sessionStorage.getItem('stormfall.seen') || /[#&]join=/.test(location.href); } catch { /* no storage */ }
+  let credit = !seen, showing = false, done = null, up = true; const go = () => { if (done && !credit && up) { up = false; send({ cut: 1 }); const f = done; let ran = false; onCut = () => { if (ran) return; ran = true; hit(); veil.classList.add('open'); f(); setTimeout(() => { veil.remove(); send({ stop: 1 }); removeEventListener('resize', fit); }, 1500); }; setTimeout(onCut, 5200); } };
+  const begin = () => { if (showing || seen) return; showing = true; for (const e of EV) removeEventListener(e, press, true); veil.classList.remove('ask'); ask.classList.remove('on'); try { sessionStorage.setItem('stormfall.seen', '1'); } catch { /* no storage */ } if (ac) void ac.resume().then(music); setTimeout(() => name.classList.add('on'), 500); setTimeout(() => { credit = false; go(); }, 5700); };
+  const EV = ['pointerdown', 'keydown'], press = (e) => { if (e.type === 'keydown' && /^(Escape|Meta|Control|Alt|Shift|Tab)/.test(e.key)) return; e.stopPropagation(); begin(); };
+  if (!seen) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* silent */ } for (const e of EV) addEventListener(e, press, true); setTimeout(() => { if (showing) return; if (!ac || ac.state === 'running') { begin(); return; } ask.textContent = 'Click to begin'; ask.classList.add('on'); veil.classList.add('ask'); }, 350); }
+  window.veil = { /** Everything is loaded: part the dark when the credit has had its time. */ ready: (f) => { if (up) { done = f; go(); } else f(); }, /** Say what went wrong. */ fail: (t) => { credit = false; name.remove(); ask.textContent = t; ask.classList.add('on'); }, begin, get waiting() { return !seen && !showing; }, get up() { return up; } };
+})();
+</script>
 <canvas id="c"></canvas>
 <div id="hud">
   <div id="fps"></div>
@@ -29,11 +82,13 @@
 </div>
 <button id="tap" hidden>Click to play</button>
 <div id="menu">
+  <div id="aim" aria-hidden="true"><i></i><b></b></div><div id="tally" role="status"></div><p id="how">Shoot a sign to choose it. Hold to draw the bow fully, and try the pots.</p>
   <main>
+    <button id="shut" class="plain">Back</button>
     <h1 id="title">Stormfall</h1>
     <p id="sub">Growing the island…</p>
     <label id="naming">Your name <input id="name" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Rowan"></label>
-    <div id="starts"><button id="play" disabled>Loading</button><button id="looks" class="plain" hidden>Your character</button><button id="quick" class="plain" hidden>Just the match</button><button id="modes" class="plain" hidden>Game modes</button><button id="friends" class="plain" hidden>Play with friends</button><button id="skip" class="plain" hidden>Skip to the island</button><button id="again" class="plain" hidden>Start the story over</button><button id="leave" class="plain" hidden>Leave the match</button></div>
+    <div id="starts"><button id="play" disabled>Loading</button><button id="looks" class="plain" hidden>Your character</button><button id="quick" class="plain" hidden>Just the match</button><button id="settings" class="plain">Settings</button><button id="modes" class="plain" hidden>Game modes</button><button id="friends" class="plain" hidden>Play with friends</button><button id="skip" class="plain" hidden>Skip to the island</button><button id="again" class="plain" hidden>Start the story over</button><button id="leave" class="plain" hidden>Leave the match</button></div>
     <section id="solo" hidden>
       <label>Play <select id="soloMode"></select></label>
       <label id="soloGoalRow">Until <select id="soloGoal"></select></label>
