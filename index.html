@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Stormfall</title>
 <script>/* Some browsers refuse storage to a game shown inside another site: play on, without saving. */ try { localStorage.getItem("x"); } catch { const m = new Map(); Object.defineProperty(window, "localStorage", { value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); } } }); }</script>
-  <script type="module" crossorigin src="./assets/index-Dm-Uo2Vz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B3jRX7fu.css">
+  <script type="module" crossorigin src="./assets/index-0JwfrPpi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-G8Fw3el7.css">
 </head>
 <body><script>if (location.protocol === 'file:') document.write('<p style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 1em">This copy of Stormfall is for uploading to a website, so it cannot run from your computer. To play here, unzip <b>stormfall-play.zip</b> and open <b>Play Stormfall.html</b>.</p><plaintext hidden>')</script>
 <canvas id="c"></canvas>
@@ -87,6 +87,15 @@
     <p id="keyNote" role="status">Click a key to change it.</p>
     <div id="keys"></div>
     <button id="resetKeys">Reset controls</button>
+    <h2>Controller</h2>
+    <p id="padHow">Pair a controller with this computer by Bluetooth or plug it in, then press any button on it.</p>
+    <section>
+    <label>Stick sensitivity <input id="stick" type="range" min="0.3" max="2.5" step="0.05"></label>
+    <label>Vibration <input id="rumble" type="checkbox"></label>
+    </section>
+    <p id="padNote" role="status"></p>
+    <div id="pads"></div>
+    <button id="resetPad">Reset controller</button>
     <h2>Credits</h2>
     <div id="credits">
       <p>Character body: Ready Player Me avatar, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, reshaped and redressed for this game.</p>
