@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Stormfall</title>
 <script>/* Some browsers refuse storage to a game shown inside another site: play on, without saving. */ try { localStorage.getItem("x"); } catch { const m = new Map(); Object.defineProperty(window, "localStorage", { value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); } } }); }</script>
-  <script type="module" crossorigin src="./assets/index-CtQdbYFg.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Kk8liZR4.css">
+  <script type="module" crossorigin src="./assets/index-Dm-Uo2Vz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B3jRX7fu.css">
 </head>
 <body><script>if (location.protocol === 'file:') document.write('<p style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 1em">This copy of Stormfall is for uploading to a website, so it cannot run from your computer. To play here, unzip <b>stormfall-play.zip</b> and open <b>Play Stormfall.html</b>.</p><plaintext hidden>')</script>
 <canvas id="c"></canvas>
@@ -14,7 +14,7 @@
   <div id="score"><span><b id="left">16</b> left</span><span><b id="kills">0</b> taken out</span></div>
   <div id="arena"><small id="arenaTo"></small><div id="arenaList"></div></div><div id="feed"></div>
   <div id="corner"><canvas id="map" width="380" height="380"></canvas><div id="clock"></div></div>
-  <div id="cross"><b></b><b></b><b></b><b></b></div><div id="sight"><i></i><span>50</span><span>100</span><span>150</span></div><div id="landed"><i></i><span></span></div><div id="hit"></div><div id="struck"><b id="hitWord"></b><i><u id="hitBar"></u></i><span id="hitName"></span></div><div id="dmg"></div><div id="hurt"></div>
+  <div id="cross"><b></b><b></b><b></b><b></b></div><div id="sight"><i></i><span>50</span><span>100</span><span>150</span></div><div id="killcam"><b></b><span></span></div><div id="landed"><i></i><span></span></div><div id="hit"></div><div id="struck"><b id="hitWord"></b><i><u id="hitBar"></u></i><span id="hitName"></span></div><div id="dmg"></div><div id="hurt"></div>
   <div id="goal"></div><div id="mark"><i></i><span id="markD"></span></div>
   <div id="talk" role="status"><b id="who"></b><p id="line"></p><div id="opts"></div><small id="more"></small></div>
   <div id="card"><h2 id="cardA"></h2><p id="cardB"></p></div>
@@ -33,7 +33,15 @@
     <h1 id="title">Stormfall</h1>
     <p id="sub">Growing the island…</p>
     <label id="naming">Your name <input id="name" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Rowan"></label>
-    <div id="starts"><button id="play" disabled>Loading</button><button id="looks" class="plain" hidden>Your character</button><button id="quick" class="plain" hidden>Just the match</button><button id="friends" class="plain" hidden>Play with friends</button><button id="skip" class="plain" hidden>Skip to the island</button><button id="again" class="plain" hidden>Start the story over</button><button id="leave" class="plain" hidden>Leave the match</button></div>
+    <div id="starts"><button id="play" disabled>Loading</button><button id="looks" class="plain" hidden>Your character</button><button id="quick" class="plain" hidden>Just the match</button><button id="modes" class="plain" hidden>Game modes</button><button id="friends" class="plain" hidden>Play with friends</button><button id="skip" class="plain" hidden>Skip to the island</button><button id="again" class="plain" hidden>Start the story over</button><button id="leave" class="plain" hidden>Leave the match</button></div>
+    <section id="solo" hidden>
+      <label>Play <select id="soloMode"></select></label>
+      <label id="soloGoalRow">Until <select id="soloGoal"></select></label>
+      <label>Computer players <select id="soloBots"></select></label>
+      <label>How good they are <select id="soloSkill"></select></label>
+      <small id="soloNote" role="status"></small>
+      <div><button id="soloGo">Start</button><button id="soloBack" class="plain">Back</button></div>
+    </section>
     <section id="room" hidden>
       <div id="meet" hidden>
         <label>Your name <input id="myName" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Player"></label>
@@ -46,7 +54,7 @@
       <div id="inside" hidden>
         <div id="codeBox"><span>Room code <b id="code"></b></span><button id="copy" class="small">Copy link</button></div>
         <ul id="people"></ul>
-        <label>Play <select id="mode"></select></label><label id="goalRow">Until <select id="goalPick"></select></label><small id="modeNote"></small>
+        <label>Play <select id="mode"></select></label><label id="goalRow">Until <select id="goalPick"></select></label><label id="botRow">Computer players <select id="botPick"></select><select id="skillPick" aria-label="How good they are"></select></label><small id="modeNote"></small>
         <p id="roomNote" role="status"></p>
         <button id="go">Start the match</button><button id="out" class="plain">Leave the room</button>
       </div>
@@ -71,6 +79,7 @@
       <label>Motion blur <input id="blur" type="checkbox"></label>
       <label>Dome frame <input id="frame" type="checkbox"></label>
       <label>Arrow paths <input id="paths" type="checkbox"></label>
+      <label>Killcam <input id="killcamOn" type="checkbox"></label>
       <label>Distance marks when aiming <input id="marks" type="checkbox"></label>
       <label>Start with a map <input id="chart" type="checkbox"></label>
     </section>
