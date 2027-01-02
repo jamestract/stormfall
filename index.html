@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="app/app.webmanifest"><link rel="apple-touch-icon" href="app/icon-180.png">
 <link rel="icon" href="data:,"><title>Stormfall</title>
 <script>/* Some browsers refuse storage to a game shown inside another site: play on, without saving. */ try { localStorage.getItem("x"); } catch { const m = new Map(); Object.defineProperty(window, "localStorage", { value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); } } }); }</script>
-  <script type="module" crossorigin src="./assets/index-Bx5PmoQt.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-x7CgndBg.css">
+  <script type="module" crossorigin src="./assets/index-BW700gMH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-uigekuL3.css">
 </head>
 <body><script>if (location.protocol === 'file:') document.write('<p style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 1em">This copy of Stormfall is for uploading to a website, so it cannot run from your computer. To play here, unzip <b>stormfall-play.zip</b> and open <b>Play Stormfall.html</b>.</p><plaintext hidden>')</script>
 <style>#veil{z-index:60;color:#efe9dc;text-align:center;-webkit-user-select:none;user-select:none;font:400 clamp(19px,2.1vw,32px)/1.3 Avenir Next,Segoe UI,system-ui,sans-serif;position:fixed;inset:0;overflow:hidden}#veil i{background:#000;height:50.2%;position:absolute;left:0;right:0}#veil i:first-of-type{top:0}#veil i:last-of-type{bottom:0}#veil canvas{width:100%;height:100%;position:absolute;inset:0}#veil p{opacity:0;margin:0;padding:0 6vw;position:absolute;top:73%;left:0;right:0}#veilAsk{font-size:16px;transition:opacity .35s}#veilAsk.on{opacity:.75!important}#veil.ask{cursor:pointer}#veilName{letter-spacing:.045em;will-change:opacity;transform:translateZ(0)}#veilName.on{animation:5.4s linear both veilName}@keyframes veilName{0%{opacity:0;animation-timing-function:ease-in-out}28%,76%{opacity:1;animation-timing-function:ease-in-out}to{opacity:0}}#veil.open{pointer-events:none}#veil.open i{transition:transform 1.25s cubic-bezier(.76,0,.16,1)}#veil.open i:first-of-type{transform:translateY(-101%)}#veil.open i:last-of-type{transform:translateY(101%)}#veil.open canvas{opacity:0;transition:opacity .5s 50ms}@media (prefers-reduced-motion:reduce){#veil.open{opacity:0;transition:opacity .8s}#veil.open i{transform:none!important}}body.playing #veil{display:none}</style>
@@ -57,11 +59,12 @@
   let credit = !seen, showing = false, done = null, up = true; const go = () => { if (done && !credit && up) { up = false; send({ cut: 1 }); const f = done; let ran = false; onCut = () => { if (ran) return; ran = true; hit(); veil.classList.add('open'); f(); setTimeout(() => { veil.remove(); send({ stop: 1 }); removeEventListener('resize', fit); }, 1500); }; setTimeout(onCut, 5200); } };
   const begin = () => { if (showing || seen) return; showing = true; for (const e of EV) removeEventListener(e, press, true); veil.classList.remove('ask'); ask.classList.remove('on'); try { sessionStorage.setItem('stormfall.seen', '1'); } catch { /* no storage */ } if (ac) void ac.resume().then(music); const over = () => { if (!credit) return; credit = false; go(); }; name.addEventListener('animationend', over); setTimeout(() => name.classList.add('on'), 800); setTimeout(over, 12000); };
   const EV = ['pointerdown', 'keydown'], press = (e) => { if (e.type === 'keydown' && /^(Escape|Meta|Control|Alt|Shift|Tab)/.test(e.key)) return; e.stopPropagation(); begin(); };
-  if (!seen) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* silent */ } for (const e of EV) addEventListener(e, press, true); setTimeout(() => { if (showing) return; if (!ac || ac.state === 'running') { begin(); return; } ask.textContent = 'Click to begin'; ask.classList.add('on'); veil.classList.add('ask'); }, 350); }
+  if (!seen) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* silent */ } for (const e of EV) addEventListener(e, press, true); setTimeout(() => { if (showing) return; if (!ac || ac.state === 'running') { begin(); return; } ask.textContent = matchMedia('(pointer: coarse)').matches ? 'Tap to begin' : 'Click to begin'; ask.classList.add('on'); veil.classList.add('ask'); }, 350); }
   window.veil = { /** Everything is loaded: part the dark when the credit has had its time. */ ready: (f) => { if (up) { done = f; go(); } else f(); }, /** Say what went wrong. */ fail: (t) => { credit = false; name.remove(); ask.textContent = t; ask.classList.add('on'); }, begin, get waiting() { return !seen && !showing; }, get up() { return up; } };
 })();
 </script>
 <canvas id="c"></canvas>
+<div id="thumbs" aria-hidden="true"><div id="stickBase"><i></i></div></div>
 <div id="hud">
   <div id="fps"></div>
   <div id="score"><span><b id="left">16</b> left</span><span><b id="kills">0</b> taken out</span></div>
@@ -83,11 +86,12 @@
     <section><h2 id="bagFrom">On the ground</h2><div id="bagGround"></div><div id="bagAll" class="act" data-id="all">Take all</div></section>
     <section id="bagWhat"></section>
     <section><h2>Your pack</h2><div id="bagMine" class="cells"></div><div id="bagLoose" class="cells"></div><h2>Make</h2><div id="craft"></div></section>
-    <p id="bagTips"></p><svg id="ptr" viewBox="0 0 20 24"><path d="M2 1.500v18l4.700-4.300 3 6.800 3.200-1.400-3-6.700h6.300z"/></svg>
+    <p id="bagTips"></p><div id="bagShut">Close</div><svg id="ptr" viewBox="0 0 20 24"><path d="M2 1.500v18l4.700-4.300 3 6.800 3.200-1.400-3-6.700h6.300z"/></svg>
   </div>
   <div id="knot" hidden></div>
 </div>
 <button id="tap" hidden>Click to play</button>
+<div id="turn" role="status"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="10" width="38" height="70" rx="6"/><path d="M58 66c20 4 36-4 42-22m0 0l-12 6m12-6l5 12"/></svg><b>Turn your phone sideways</b><span>If nothing happens, rotation is locked. You can unlock it in your phone’s quick settings.</span></div>
 <div id="menu">
   <div id="aim" aria-hidden="true"><i></i><b></b></div><div id="tally" role="status"></div><p id="how">Shoot a sign to choose it. Hold to draw the bow fully, and try the pots.</p>
   <main>
@@ -134,7 +138,7 @@
     </details>
     <section id="recap" hidden><h2>The fallen</h2><div id="fallen"></div></section>
     <section>
-      <label>Mouse sensitivity <input id="sens" type="range" min="0.2" max="3" step="0.05"></label>
+      <label><span id="sensName">Mouse sensitivity</span> <input id="sens" type="range" min="0.2" max="3" step="0.05"></label>
       <label>Field of view <input id="fov" type="range" min="60" max="100" step="1"></label>
       <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05"></label>
       <label>Resolution <input id="res" type="range" min="0.6" max="2" step="0.1"></label>
@@ -147,7 +151,8 @@
       <label>Blood <input id="gore" type="checkbox"></label>
       <label>Start with a map <input id="chart" type="checkbox"></label>
     </section>
-    <h2>Controls</h2>
+    <p id="homeTip" hidden>To play without the browser’s bars, tap Share and then Add to Home Screen.</p>
+    <h2 class="keysOnly">Controls</h2>
     <p id="keyNote" role="status">Click a key to change it.</p>
     <div id="keys"></div>
     <button id="resetKeys">Reset controls</button>
