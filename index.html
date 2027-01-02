@@ -6,8 +6,8 @@
 <link rel="manifest" href="app/app.webmanifest"><link rel="apple-touch-icon" href="app/icon-180.png">
 <link rel="icon" href="data:,"><title>Stormfall</title>
 <script>/* Some browsers refuse storage to a game shown inside another site: play on, without saving. */ try { localStorage.getItem("x"); } catch { const m = new Map(); Object.defineProperty(window, "localStorage", { value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); } } }); }</script>
-  <script type="module" crossorigin src="./assets/index-BTLl157a.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-uigekuL3.css">
+  <script type="module" crossorigin src="./assets/index-C0MqcdsK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DkRq0RoC.css">
 </head>
 <body><script>if (location.protocol === 'file:') document.write('<p style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 1em">This copy of Stormfall is for uploading to a website, so it cannot run from your computer. To play here, unzip <b>stormfall-play.zip</b> and open <b>Play Stormfall.html</b>.</p><plaintext hidden>')</script>
 <style>#veil{z-index:60;color:#efe9dc;text-align:center;-webkit-user-select:none;user-select:none;font:400 clamp(19px,2.1vw,32px)/1.3 Avenir Next,Segoe UI,system-ui,sans-serif;position:fixed;inset:0;overflow:hidden}#veil i{background:#000;height:50.2%;position:absolute;left:0;right:0}#veil i:first-of-type{top:0}#veil i:last-of-type{bottom:0}#veil canvas{width:100%;height:100%;position:absolute;inset:0}#veil p{opacity:0;margin:0;padding:0 6vw;position:absolute;top:73%;left:0;right:0}#veilAsk{font-size:16px;transition:opacity .35s}#veilAsk.on{opacity:.75!important}#veil.ask{cursor:pointer}#veilName{letter-spacing:.045em;will-change:opacity;transform:translateZ(0)}#veilName.on{animation:5.4s linear both veilName}@keyframes veilName{0%{opacity:0;animation-timing-function:ease-in-out}28%,76%{opacity:1;animation-timing-function:ease-in-out}to{opacity:0}}#veil.open{pointer-events:none}#veil.open i{transition:transform 1.25s cubic-bezier(.76,0,.16,1)}#veil.open i:first-of-type{transform:translateY(-101%)}#veil.open i:last-of-type{transform:translateY(101%)}#veil.open canvas{opacity:0;transition:opacity .5s 50ms}@media (prefers-reduced-motion:reduce){#veil.open{opacity:0;transition:opacity .8s}#veil.open i{transform:none!important}}body.playing #veil{display:none}</style>
@@ -74,6 +74,7 @@
   <div id="goal"></div><div id="mark"><i></i><span id="markD"></span></div>
   <div id="talk" role="status"><b id="who"></b><p id="line"></p><div id="opts"></div><small id="more"></small></div>
   <div id="card"><h2 id="cardA"></h2><p id="cardB"></p></div>
+  <div id="lesson" role="status"><small id="lessonNo"></small><b id="lessonSay"></b><span id="lessonMore"></span><i><u id="lessonBar"></u></i></div>
   <div id="tags"></div><div id="prompt"></div><div id="toast"></div>
   <div id="count" aria-live="assertive"></div>
 <div id="vitals">
@@ -99,7 +100,7 @@
     <h1 id="title">Stormfall</h1>
     <p id="sub">Growing the island…</p>
     <label id="naming">Your name <input id="name" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Rowan"></label>
-    <div id="starts"><button id="play" disabled>Loading</button><button id="looks" class="plain" hidden>Your character</button><button id="quick" class="plain" hidden>Just the match</button><button id="settings" class="plain">Settings</button><button id="modes" class="plain" hidden>Game modes</button><button id="friends" class="plain" hidden>Play with friends</button><button id="skip" class="plain" hidden>Skip to the island</button><button id="again" class="plain" hidden>Start the story over</button><button id="leave" class="plain" hidden>Leave the match</button></div>
+    <div id="starts"><button id="play" disabled>Loading</button><button id="learn" class="plain" hidden>Tutorial</button><button id="looks" class="plain" hidden>Your character</button><button id="quick" class="plain" hidden>Just the match</button><button id="settings" class="plain">Settings</button><button id="modes" class="plain" hidden>Game modes</button><button id="friends" class="plain" hidden>Play with friends</button><button id="skip" class="plain" hidden>Skip to the island</button><button id="again" class="plain" hidden>Start the story over</button><button id="leave" class="plain" hidden>Leave the match</button></div>
     <section id="solo" hidden>
       <label>Play <select id="soloMode"></select></label>
       <label id="soloGoalRow">Until <select id="soloGoal"></select></label>
